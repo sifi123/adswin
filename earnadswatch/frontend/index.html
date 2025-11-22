@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Watch ads and earn rewards - Modern earning platform">
+    <title>Ads Watch & Earn - Start Earning Today</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header id="mainHeader" class="header hidden">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">💰</span>
+                    <span class="logo-text">EarnAds</span>
+                </div>
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <nav class="nav" id="mainNav">
+                    <a href="#" data-page="dashboard" class="nav-link">Dashboard</a>
+                    <a href="#" data-page="watch-ads" class="nav-link">Watch Ads</a>
+                    <a href="#" data-page="daily-bonus" class="nav-link">Daily Bonus</a>
+                    <a href="#" data-page="referral" class="nav-link">Referral</a>
+                    <a href="#" data-page="withdraw" class="nav-link">Withdraw</a>
+                    <a href="#" data-page="contact" class="nav-link">Contact</a>
+                    <button class="btn btn-secondary btn-small" id="logoutBtn">Logout</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="mainContent">
+        
+        <!-- Login Page -->
+        <section id="loginPage" class="auth-page active">
+            <div class="galaxy-bg"></div>
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <div class="auth-logo">💰</div>
+                        <h1>Welcome Back</h1>
+                        <p>Sign in to continue earning</p>
+                    </div>
+                    <form id="loginForm" class="auth-form">
+                        <div class="form-group">
+                            <label for="loginEmail">Email Address</label>
+                            <input type="email" id="loginEmail" required placeholder="your@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Password</label>
+                            <input type="password" id="loginPassword" required placeholder="Enter your password">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-large">Sign In</button>
+                        <p class="auth-switch">
+                            Don't have an account? 
+                            <a href="#" id="showSignup">Sign up here</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Signup Page -->
+        <section id="signupPage" class="auth-page">
+            <div class="galaxy-bg"></div>
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <div class="auth-logo">💰</div>
+                        <h1>Create Account</h1>
+                        <p>Start earning rewards today</p>
+                    </div>
+                    <form id="signupForm" class="auth-form">
+                        <div class="form-group">
+                            <label for="signupName">Full Name</label>
+                            <input type="text" id="signupName" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="signupEmail">Email Address</label>
+                            <input type="email" id="signupEmail" required placeholder="your@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="signupPassword">Password</label>
+                            <input type="password" id="signupPassword" required placeholder="Min 6 characters">
+                        </div>
+                        <div class="form-group">
+                            <label for="signupReferral">Referral Code (Optional)</label>
+                            <input type="text" id="signupReferral" placeholder="Enter code">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-large">Create Account</button>
+                        <p class="auth-switch">
+                            Already have an account? 
+                            <a href="#" id="showLogin">Sign in here</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Page -->
+        <section id="dashboardPage" class="page-content">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Dashboard</h1>
+                    <p>Welcome back, <span id="userName">User</span>!</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">🪙</div>
+                        <div class="stat-info">
+                            <span class="stat-label">Total Coins</span>
+                            <span class="stat-value" id="statCoins">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💵</div>
+                        <div class="stat-info">
+                            <span class="stat-label">Balance</span>
+                            <span class="stat-value">$<span id="statBalance">0.00</span></span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-info">
+                            <span class="stat-label">Referrals</span>
+                            <span class="stat-value" id="statReferrals">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📺</div>
+                        <div class="stat-info">
+                            <span class="stat-label">Ads Watched</span>
+                            <span class="stat-value" id="statAdsWatched">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <h2>Quick Actions</h2>
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" data-page="watch-ads">Watch Ads</button>
+                        <button class="btn btn-secondary" data-page="daily-bonus">Daily Bonus</button>
+                        <button class="btn btn-accent" data-page="withdraw">Withdraw</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Watch Ads Page -->
+        <section id="watchAdsPage" class="page-content">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Watch Ads</h1>
+                    <p>Watch advertisements and earn coins</p>
+                </div>
+
+                <div id="adsList" class="ads-grid">
+                    <!-- Ads will be dynamically generated -->
+                </div>
+
+                <!-- Ad Player Modal -->
+                <div id="adPlayerModal" class="modal">
+                    <div class="modal-content">
+                        <div class="ad-player">
+                            <div class="ad-video">
+                                <div class="ad-placeholder">
+                                    <div class="ad-icon">📺</div>
+                                    <h3>Advertisement Playing</h3>
+                                </div>
+                            </div>
+                            <div class="ad-timer">
+                                <div class="timer-circle">
+                                    <svg viewBox="0 0 100 100">
+                                        <circle class="timer-bg" cx="50" cy="50" r="45"></circle>
+                                        <circle class="timer-progress" id="timerProgress" cx="50" cy="50" r="45"></circle>
+                                    </svg>
+                                    <div class="timer-text">
+                                        <span id="timerSeconds">30</span>
+                                        <span class="timer-label">seconds</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="ad-info">
+                                <p>Watch the entire ad to earn <strong id="adReward">50</strong> coins</p>
+                            </div>
+                            <button id="claimAdBtn" class="btn btn-primary btn-large" disabled>
+                                Claim Reward
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Daily Bonus Page -->
+        <section id="dailyBonusPage" class="page-content">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Daily Bonus</h1>
+                    <p>Claim your free daily reward</p>
+                </div>
+
+                <div class="bonus-card">
+                    <div class="bonus-icon">🎁</div>
+                    <h2>Daily Bonus Available</h2>
+                    <div class="bonus-amount">100 Coins</div>
+                    <button id="claimBonusBtn" class="btn btn-primary btn-large">
+                        Claim Bonus
+                    </button>
+                    <div id="bonusTimer" class="bonus-timer hidden">
+                        <p>Next bonus available in:</p>
+                        <div class="countdown">
+                            <span id="bonusCountdown">--:--:--</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Referral Page -->
+        <section id="referralPage" class="page-content">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Referral Program</h1>
+                    <p>Invite friends and earn rewards</p>
+                </div>
+
+                <div class="referral-card">
+                    <div class="referral-header">
+                        <div class="referral-icon">👥</div>
+                        <h2>Your Referral Code</h2>
+                    </div>
+                    <div class="referral-code-box">
+                        <code id="referralCode">LOADING...</code>
+                        <button id="copyCodeBtn" class="btn btn-secondary">Copy</button>
+                    </div>
+                    <div class="referral-stats">
+                        <div class="referral-stat">
+                            <span class="referral-stat-value" id="totalReferrals">0</span>
+                            <span class="referral-stat-label">Total Referrals</span>
+                        </div>
+                        <div class="referral-stat">
+                            <span class="referral-stat-value" id="referralEarnings">0</span>
+                            <span class="referral-stat-label">Coins Earned</span>
+                        </div>
+                    </div>
+                    <div class="referral-info">
+                        <p><strong>How it works:</strong></p>
+                        <ul>
+                            <li>Share your referral code with friends</li>
+                            <li>They sign up using your code</li>
+                            <li>You earn 100 coins per referral</li>
+                            <li>They get 50 bonus coins</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Withdraw Page -->
+        <section id="withdrawPage" class="page-content">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Withdraw Funds</h1>
+                    <p>Request a withdrawal to your account</p>
+                </div>
+
+                <div class="withdraw-container">
+                    <div class="withdraw-form-card">
+                        <h2>Request Withdrawal</h2>
+                        <form id="withdrawForm">
+                            <div class="form-group">
+                                <label for="withdrawAmount">Amount (Coins)</label>
+                                <input type="number" id="withdrawAmount" required min="1000" placeholder="Min 1000 coins">
+                                <small>Available: <span id="availableCoins">0</span> coins</small>
+                            </div>
+                            <div class="form-group">
+                                <label for="withdrawMethod">Payment Method</label>
+                                <select id="withdrawMethod" required>
+                                    <option value="">Select method</option>
+                                    <option value="paypal">PayPal</option>
+                                    <option value="bank">Bank Transfer</option>
+                                    <option value="crypto">Cryptocurrency</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="withdrawAccount">Account Details</label>
+                                <input type="text" id="withdrawAccount" required placeholder="Enter account info">
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-large">
+                                Submit Request
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="withdraw-history-card">
+                        <h2>Withdrawal History</h2>
+                        <div id="withdrawalHistory" class="history-list">
+                            <p class="empty-state">No withdrawal requests yet</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Page -->
+        <section id="contactPage" class="page-content">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Contact Us</h1>
+                    <p>Get in touch with our support team</p>
+                </div>
+
+                <div class="contact-card">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="contactName">Your Name</label>
+                            <input type="text" id="contactName" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="contactEmail">Email Address</label>
+                            <input type="email" id="contactEmail" required placeholder="your@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="contactSubject">Subject</label>
+                            <input type="text" id="contactSubject" required placeholder="How can we help?">
+                        </div>
+                        <div class="form-group">
+                            <label for="contactMessage">Message</label>
+                            <textarea id="contactMessage" required rows="5" placeholder="Your message here..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-large">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Footer -->
+    <footer id="mainFooter" class="footer hidden">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2024 EarnAds. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#" data-page="privacy">Privacy Policy</a>
+                    <a href="#" data-page="terms">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
